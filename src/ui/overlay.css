@@ -1,0 +1,67 @@
+html, body { background: transparent; }
+/* Durchsichtig nur, wenn dahinter wirklich ein Bild liegt. Der Hauch Schwarz fängt die Maus. */
+body { background: #000; --accent: var(--yellow); }
+body.picture { background: rgb(0 0 0 / .01); }
+body[data-area='live'] { --accent: var(--yellow); }
+body[data-area='movies'] { --accent: var(--cyan); }
+body[data-area='series'] { --accent: var(--magenta); }
+body.still { cursor: none; }
+
+.veil { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; transition: opacity .25s; pointer-events: none; }
+body.awake.full .veil { opacity: 1; pointer-events: auto; }
+.top, .bottom { padding: 24px 32px; }
+.top { display: flex; align-items: center; gap: 20px; background: linear-gradient(rgb(0 0 0 / .75), transparent); padding-bottom: 72px; }
+.bottom { background: linear-gradient(transparent, rgb(0 0 0 / .85)); padding-top: 96px; }
+.name { min-width: 0; }
+.name h1 { font-size: 36px; line-height: 1.05; font-weight: 780; font-stretch: 82%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.name p { font-size: 17px; }
+.quality { margin-left: auto; font-weight: 650; }
+
+.round { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; flex: none; }
+.round:hover { background: rgb(255 255 255 / .18); }
+.round.big { width: 68px; height: 68px; background: var(--accent); color: var(--navy); font-size: 24px; }
+.round.big:hover { background: color-mix(in srgb, var(--accent) 80%, white); }
+.round[disabled] { opacity: .3; pointer-events: none; }
+
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; margin-bottom: 14px; font-weight: 600; }
+.line .onair { grid-column: 1 / -1; font-size: 19px; display: flex; gap: 14px; }
+.line .onair span { font-weight: 400; }
+.controls { display: flex; align-items: center; gap: 8px; }
+.controls .gap { flex: 1; }
+input[type='range'] { appearance: none; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; --fill: 0%; }
+input[type='range']::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--accent) var(--fill), rgb(255 255 255 / .3) var(--fill)); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 6px; height: 22px; margin-top: -8px; background: var(--white); }
+.track { height: 6px; background: rgb(255 255 255 / .3); }
+.track i { display: block; height: 100%; background: var(--accent); }
+.volume { display: flex; align-items: center; width: 160px; }
+
+.menu { position: absolute; right: 32px; bottom: 112px; background: var(--navy); min-width: 280px; max-width: 420px; max-height: 60%; overflow-y: auto; padding: 8px 0; }
+.menu h2 { font-size: 15px; font-weight: 650; color: var(--mist); padding: 10px 20px 6px; }
+.menu button { display: block; width: 100%; padding: 11px 20px; font-weight: 600; }
+.menu button:hover { background: var(--navy-up); }
+.menu button[aria-checked='true'] { background: var(--accent); color: var(--navy); }
+
+.status { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 20px; pointer-events: none; }
+.status p { font-size: 19px; font-weight: 600; max-width: 38ch; }
+.status.failed { background: rgb(6 33 63 / .94); }
+.status .row { display: flex; gap: 12px; pointer-events: auto; }
+.status button { height: 44px; padding: 0 20px; background: var(--accent); color: var(--navy); font-weight: 650; }
+.status button + button { background: var(--navy-up); color: var(--white); }
+body:not(.full) { cursor: pointer; }
+body:not(.full) .status p { font-size: 15px; }
+.enlarge { position: absolute; right: 10px; bottom: 10px; background: rgb(0 0 0 / .6); opacity: 0; transition: opacity .15s; }
+body:not(.full):hover .enlarge { opacity: 1; }
+body.full .enlarge { display: none; }
+
+/* Handy, Tablet und Fernseher: Lautstärke regelt das Gerät, große Ansicht ist immer Vollbild. */
+body:is(.phone, .tablet, .tv) .volume, body:is(.phone, .tablet, .tv) [title^='Vollbild'] { display: none; }
+body:is(.phone, .tablet) { cursor: default; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body.phone .top, body.phone .bottom { padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+body.phone .top { padding-block: 14px 56px; }
+body.phone .bottom { padding-block: 72px 14px; }
+body.phone .name h1 { font-size: 24px; }
+body.phone .name p { font-size: 15px; }
+body.phone .menu { bottom: 88px; max-height: 70%; right: 20px; }
+body.phone .menu button { padding-block: 14px; }
+body.tv .round:focus-visible, body.tv .menu button:focus-visible { outline: 4px solid var(--white); outline-offset: 3px; }
+body.tv .menu button:focus-visible { outline-offset: -4px; }

@@ -1,0 +1,154 @@
+/* Ergänzt app.css für Geräte ohne Maus und für schmale Bildschirme. */
+html { background: var(--navy); }
+body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#overlay { position: fixed; border: 0; z-index: 5; background: transparent; }
+
+/* Großes Bild: App durchsichtig, das Video dahinter scheint durch. */
+html.cinema, html.cinema body { background: transparent; }
+html.cinema :is(#bar, #stage) { visibility: hidden; }
+
+/* Fernbedienung: Auswahl aus drei Metern erkennen */
+body.tv :focus-visible { outline-width: 4px; outline-color: var(--white); }
+body.tv .bars button:focus-visible { outline-color: var(--navy); }
+body.tv #bar button:focus-visible { outline-offset: -4px; }
+body.tv .vgrid:focus-visible .poster.cursor .art { outline-color: var(--white); }
+
+/* Kein Hängenbleiben von Hover-Zuständen nach dem Antippen */
+@media (hover: none) {
+  .bars:hover button { flex-grow: 1; }
+  .bars button[data-area='live'], .bars:hover button[data-area='live']:not(:hover) { flex-grow: 1.3; }
+  .bars button:hover { flex-grow: 1; }
+  .bars button[data-area='live']:hover { flex-grow: 1.3; }
+  .bars button:hover strong { font-stretch: 70%; }
+  .channel:hover:not(.on) { background: none; }
+  .search .channel:hover { background: var(--navy-up); }
+  .channel .star { opacity: 1; }
+  .poster:hover .art { outline: none; }
+  .button:hover, .tile:hover { background: var(--navy-up); }
+  .button.primary:hover { background: var(--accent); }
+  :is(.button, .tile, .poster, .channel, .tools button, .license, .bars button, .episodes button):active { filter: brightness(1.18); }
+}
+
+@media (max-width: 839px) {
+  body { grid-template-rows: minmax(0, 1fr) auto; font-size: 16px; }
+  #stage { grid-row: 1; }
+  #bar { grid-row: 2; width: 100%; background: var(--navy); border-top: 1px solid var(--navy-line); }
+  #bar button { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 4px; padding: 9px 0 8px; font-size: 12px; min-width: 0; }
+  #bar button[aria-current='page']::after { inset: 0 18% auto; height: 4px; }
+  #bar .area .icon, #bar .start { display: block; }
+  #bar .icon { width: 22px; height: 22px; }
+  #bar .home { margin: 0; padding-left: 0; font-weight: 550; font-stretch: 100%; color: var(--mist); }
+  #bar .mark { height: 22px; }
+  #bar :is(.brand, .prefs-link, .grow) { display: none; }
+  /* Startseite und Anmeldung brauchen keine Leiste, die Balken sind das Menü. */
+  body:is([data-view='home'], [data-view='login']) #bar { display: none; }
+
+  /* Anmeldung */
+  .login { grid-template: minmax(96px, 20vh) minmax(0, 1fr) / 1fr; }
+  .login .testcard { grid-row: 1; }
+  .login form { padding: 28px 24px; overflow-y: auto; align-content: start; gap: 16px; }
+  .login h1 { font-size: 38px; }
+  .login .button { justify-self: stretch; justify-content: center; height: 52px; }
+  input[type='text'], input[type='password'], select { height: 48px; }
+  .login .password button { height: 48px; }
+
+  /* Startseite: das Testbild liegt auf der Seite */
+  .home-view { grid-template-rows: minmax(0, 1fr) 10px auto; }
+  .bars { flex-direction: column; }
+  .bars button { flex-direction: row-reverse; align-items: flex-end; padding: 14px 20px; min-height: 0; }
+  .bars strong { font-size: clamp(56px, 19vw, 112px); }
+  .bars .facts { align-self: flex-start; text-align: right; font-size: 14px; min-width: 0; }
+  .bars .facts b { font-size: 24px; }
+  .home-view.fresh .bars button { animation-name: slide; }
+  @keyframes slide { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .lower { grid-template-columns: minmax(0, 1fr) 42%; }
+  .resume { grid-column: 1 / -1; padding: 14px 0 16px 20px; }
+  .resume ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: 20px; flex: none; height: 112px; }
+  .resume .hint { padding-right: 20px; }
+  .tile { width: 212px; }
+  .tile .art { width: 75px; }
+  .tile.live .art { width: 80px; }
+  .tile .text { padding-bottom: 12px; }
+  .tile .text b { font-size: 15px; -webkit-line-clamp: 3; }
+  .license { padding: 14px 20px 18px; gap: 10px; }
+  .license .days { font-size: 56px; }
+  .license .days.word { font-size: 30px; }
+  .license .until { font-size: 14px; }
+  .tools button { padding: 0 18px; font-size: 16px; min-height: 60px; }
+
+  /* Listen */
+  .library, .library.live { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .library.live.watching { grid-template-rows: auto minmax(0, 1fr); }
+  .cats { position: absolute; inset: 0; z-index: 2; display: none; }
+  .picking .cats { display: grid; }
+  .cats .filter { padding: 16px 20px 12px; }
+  .cats button { padding: 13px 20px; font-size: 17px; }
+  .cats button span + span { font-size: 15px; }
+  .shelf .pick { display: inline-flex; height: 44px; padding: 0 14px; }
+  .shelf .head, .live .shelf .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; padding: 14px 16px 12px; }
+  .shelf .head h1 { font-size: 26px; }
+  .shelf .head input, .shelf .head select { width: 100%; }
+  .live .shelf .head input { margin-top: 0; grid-column: 1 / -1; }
+  .watching .shelf .head input { display: none; }
+  .channel { padding: 0 4px 0 16px; }
+  .channel .no { width: 34px; }
+  .channel .star { padding: 14px; }
+
+  .watch { display: none; }
+  .watching .watch { display: grid; grid-row: 1; grid-template-rows: auto auto auto; padding: 0; }
+  .watch .title { padding: 12px 16px 8px; gap: 10px; }
+  .watch h2 { font-size: 24px; }
+  .watch .title .button { height: 44px; }
+  .guide { padding: 0 16px 12px; max-height: 124px; }
+  .guide li.now { padding: 10px 12px 12px; margin-bottom: 0; }
+  .guide li.now b { font-size: 16px; }
+  .guide li.now p { display: none; }
+  .guide li { padding: 8px 12px; }
+
+  /* Film und Serie: eine durchgehende Seite */
+  .detail { display: block; overflow-y: auto; }
+  .detail { display: flex; flex-direction: column; }
+  .detail .art.big { order: -1; width: 100%; height: 46vh; flex: none; }
+  .detail.show .art.big { width: 100%; height: 34vh; }
+  .detail .body, .detail.show .body { padding: 0 20px 28px; min-height: auto; flex: none; }
+  .detail .back { position: absolute; top: 12px; left: 12px; background: var(--navy); color: var(--white); padding: 10px 16px 10px 10px; z-index: 1; }
+  .detail h1, .detail.long h1, .detail.show h1 { font-size: clamp(34px, 11vw, 56px); margin: 0; padding-top: 20px; }
+  .detail .meta { font-size: 16px; margin-top: 12px; }
+  .detail .plot { font-size: 16px; }
+  .detail .actions .button { flex: 1 1 auto; justify-content: center; height: 50px; }
+  .detail .credits { margin-bottom: 0; }
+  .seasons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+  .seasons button { flex: none; padding: 12px 18px; }
+  .episodes { overflow: visible; margin-right: 0; padding: 0; flex: none; }
+  .episodes button { padding-right: 0; grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .episodes .time { font-size: 14px; }
+
+  /* Suche */
+  .search .ask { padding: 18px 20px 10px; }
+  .search .ask input { height: 60px; font-size: 30px; }
+  .search .hits { padding: 10px 20px 28px; }
+  .search .row { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 16px 12px; }
+  .search .row.channels { grid-template-columns: minmax(0, 1fr); }
+
+  /* Einstellungen */
+  .settings { display: block; overflow-y: auto; }
+  .pass { padding: 24px 20px; gap: 18px; }
+  .pass .days { font-size: 148px; }
+  .pass .days.word { font-size: 58px; }
+  .pass .unit { font-size: 24px; }
+  .pass dl { gap: 8px 16px; }
+  .prefs { padding: 28px 20px 40px; overflow: visible; }
+  .prefs .options { grid-template-columns: minmax(0, 1fr); }
+  .hosts td { padding-right: 10px; font-size: 14px; }
+  .button { height: 48px; }
+
+  #toast { left: 20px; right: 20px; bottom: 88px; transform: translate(0, 24px); max-width: none; }
+  #toast.on { transform: none; }
+}
+
+/* Fernseher: Platz für die Bildschirmtastatur, die das halbe Bild verdeckt */
+body.tv .login form { align-content: safe center; overflow-y: auto; padding-block: 24px; }
+body.tv .vgrid:focus .channel.cursor { box-shadow: inset 0 0 0 3px var(--white); }
+body.tv .vgrid:focus .poster.cursor .art { outline: 4px solid var(--accent); }
+body.tv .episodes { margin-left: -14px; }
+body.tv .episodes button { padding-left: 14px; }
